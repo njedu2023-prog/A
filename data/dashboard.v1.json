@@ -1,6 +1,6 @@
 {
   "schema_version": "dashboard_v1",
-  "generated_at": "2026-12-03T21:18:58+08:00",
+  "generated_at": "2026-12-03T23:49:15+08:00",
   "timezone": "Asia/Shanghai",
   "return_unit": "decimal",
   "policy": {
@@ -43,10 +43,10 @@
   },
   "current_run": {
     "status": "RANKED",
-    "message": "三表严格交集实际保留3支并完成重新排序",
+    "message": "三表严格交集实际保留1支并完成重新排序",
     "completed": true,
-    "completed_at": "2026-08-26T22:01:17+08:00",
-    "decision_date": "2026-08-26",
+    "completed_at": "2026-12-03T23:49:15+08:00",
+    "decision_date": "2026-12-03",
     "outcome": "COMPLETED_RANKED",
     "source_table_counts": {
       "a_top10": 10,
@@ -55,22 +55,22 @@
     },
     "source_dates": {
       "a_top10": {
-        "D": "20260826",
-        "T": "20260827",
+        "D": "20261203",
+        "T": "20261204",
         "T1": null
       },
       "premium_top10": {
-        "D": "20260826",
-        "T": "20260827",
-        "T1": "20260828"
+        "D": "20261203",
+        "T": "20261204",
+        "T1": "20261207"
       },
       "decision_table": {
-        "D": "20260826",
-        "T": "20260827",
-        "T1": "20260828"
+        "D": "20261203",
+        "T": "20261204",
+        "T1": "20261207"
       }
     },
-    "intersection_count": 3,
+    "intersection_count": 1,
     "ranking_engine": {
       "engine_version": "formal_ranking_engine_v2",
       "selected_model_id": "transparent_shadow_champion_v2",
@@ -97,10 +97,10 @@
       "required_lockbox_days": 126,
       "promotion_eligible": false,
       "promotion_reason": "mature_candidates_below_180；rank_1_mature_candidates_below_60；rank_2_mature_candidates_below_60；rank_3_mature_candidates_below_60；lockbox_decision_days_below_126",
-      "training_row_count": 16,
+      "training_row_count": 19,
       "excluded_feature_row_count": 3
     },
-    "target_decision_date": "2026-08-26"
+    "target_decision_date": "2026-12-03"
   },
   "source_issues": [
     {
@@ -110,6 +110,22 @@
       "message": "当前 Premium 展示行的 premium_eligible 全为0；保留其表内成员关系，但不把该状态视为交易背书",
       "details": {
         "row_count": 10
+      }
+    },
+    {
+      "code": "DECISION_AUXILIARY_COVERAGE_INCOMPLETE",
+      "severity": "warning",
+      "source_id": "decision_table",
+      "message": "Decision辅助模型字段存在缺失；实际展示成员继续参与交集，缺失值不作为数值特征",
+      "details": {
+        "row_count": 10,
+        "non_null_counts": {
+          "decision_p_fill": 9,
+          "decision_e_ret": 9,
+          "decision_ev": 9,
+          "decision_cost": 9,
+          "decision_risk_penalty": 9
+        }
       }
     },
     {
@@ -126,73 +142,48 @@
       }
     },
     {
-      "code": "SINGLE_STOCK_MINUTE_RESEARCH_UNAVAILABLE",
-      "severity": "warning",
-      "source_id": "market_data",
-      "message": "002418.SZ 的D日分钟研究证据不可用；名单与名次保持不变",
-      "details": {
-        "ts_code": "002418.SZ",
-        "error": "GET failed after 1 attempts: https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.002418&klt=1&fqt=0&lmt=300&beg=20260826090000&end=20260826150000&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61: Remote end closed connection without response"
-      }
-    },
-    {
-      "code": "SINGLE_STOCK_MINUTE_RESEARCH_UNAVAILABLE",
-      "severity": "warning",
-      "source_id": "market_data",
-      "message": "002084.SZ 的D日分钟研究证据不可用；名单与名次保持不变",
-      "details": {
-        "ts_code": "002084.SZ",
-        "error": "GET failed after 1 attempts: https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.002084&klt=1&fqt=0&lmt=300&beg=20260826090000&end=20260826150000&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61: Remote end closed connection without response"
-      }
-    },
-    {
-      "code": "SINGLE_STOCK_MINUTE_RESEARCH_UNAVAILABLE",
-      "severity": "warning",
-      "source_id": "market_data",
-      "message": "600103.SH 的D日分钟研究证据不可用；名单与名次保持不变",
-      "details": {
-        "ts_code": "600103.SH",
-        "error": "GET failed after 1 attempts: https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.600103&klt=1&fqt=0&lmt=300&beg=20260826090000&end=20260826150000&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61: Remote end closed connection without response"
-      }
-    },
-    {
       "code": "MARKET_DATA_PROVIDER_FALLBACK",
       "severity": "warning",
       "source_id": "market_data",
-      "message": "Eastmoney 行情不可用或已跳闸；3 支股票已聚合切换至腾讯只读行情",
+      "message": "Eastmoney 行情不可用或已跳闸；6 支股票已聚合切换至腾讯只读行情",
       "details": {
         "primary_provider": "EASTMONEY",
         "fallback_provider": "TENCENT",
         "affected_codes": [
           "002084.SZ",
           "002418.SZ",
-          "600103.SH"
+          "002445.SZ",
+          "003040.SZ",
+          "600103.SH",
+          "603206.SH"
         ],
         "request_types": [
-          "daily"
+          "daily",
+          "minute"
         ],
-        "event_count": 3,
-        "successful_event_count": 3,
-        "failed_event_count": 0,
+        "event_count": 13,
+        "successful_event_count": 1,
+        "failed_event_count": 12,
         "circuit_open": true
       }
     }
   ],
   "available_months": [
+    "2026-12",
     "2026-08"
   ],
   "rank_metrics": {
     "1": {
       "cumulative_return": 0.00344441319968114,
       "final_days": 11,
-      "pending_days": 2,
+      "pending_days": 3,
       "is_provisional": true,
       "closed_trades": 9,
       "win_rate": 0.5555555555555556
     },
     "2": {
       "cumulative_return": -0.25373139767590747,
-      "final_days": 11,
+      "final_days": 12,
       "pending_days": 2,
       "is_provisional": true,
       "closed_trades": 4,
@@ -200,7 +191,7 @@
     },
     "3": {
       "cumulative_return": -0.0007189995078769051,
-      "final_days": 11,
+      "final_days": 12,
       "pending_days": 2,
       "is_provisional": true,
       "closed_trades": 2,
@@ -210,7 +201,7 @@
   "portfolio_metrics": {
     "cumulative_return": -0.022149099772197922,
     "final_days": 11,
-    "pending_days": 2,
+    "pending_days": 3,
     "is_provisional": true,
     "history": [
       {
@@ -407,9 +398,30 @@
         "result": "PENDING",
         "is_final": false,
         "is_provisional": false
+      },
+      {
+        "date": "2026-12-07",
+        "decision_date": "2026-12-03",
+        "planned_exit_date": "2026-12-07",
+        "return_date": null,
+        "candidate_count": 1,
+        "final_count": 0,
+        "pending_count": 1,
+        "profitable_count": 0,
+        "portfolio_return": null,
+        "equity_index": null,
+        "result": "PENDING",
+        "is_final": false,
+        "is_provisional": false
       }
     ],
     "by_month": {
+      "2026-12": {
+        "cumulative_return": null,
+        "final_days": 0,
+        "pending_days": 1,
+        "is_provisional": false
+      },
       "2026-08": {
         "cumulative_return": -0.022149099772197922,
         "final_days": 11,
@@ -16175,7 +16187,7 @@
                 "date": "20260827",
                 "result": "UNVERIFIABLE",
                 "reason": "exit_market_data_unavailable",
-                "attempt_count": 69
+                "attempt_count": 71
               }
             ],
             "actual_exit_at": null,
@@ -16196,7 +16208,7 @@
               "quantity_policy": "FROZEN_ORDER_SPEC"
             },
             "available_exit_minutes": [],
-            "exit_market_error": "market data providers failed (eastmoney=HttpError; tencent=MarketDataError:Tencent minute/query only proves 20261203; requested 20260827; eastmoney_trends2=MarketDataError:Eastmoney trends2 requires the exact five target minutes; missing 11:00,11:01,11:02,11:03,11:04 for 20260827)"
+            "exit_market_error": "market data providers failed (eastmoney=CIRCUIT_OPEN; tencent=MarketDataError:Tencent minute/query only proves 20261203; requested 20260827; eastmoney_trends2=MarketDataError:Eastmoney trends2 requires the exact five target minutes; missing 11:00,11:01,11:02,11:03,11:04 for 20260827)"
           },
           "t_day_validation": {
             "status": "VERIFIED",
@@ -16246,7 +16258,7 @@
                 "date": "20260827",
                 "result": "UNVERIFIABLE",
                 "reason": "exit_market_data_unavailable",
-                "attempt_count": 69
+                "attempt_count": 71
               }
             ],
             "actual_exit_at": null,
@@ -16267,7 +16279,7 @@
               "quantity_policy": "FROZEN_ORDER_SPEC"
             },
             "available_exit_minutes": [],
-            "exit_market_error": "market data providers failed (eastmoney=CIRCUIT_OPEN; tencent=MarketDataError:Tencent minute/query only proves 20261203; requested 20260827; eastmoney_trends2=HttpError)"
+            "exit_market_error": "market data providers failed (eastmoney=CIRCUIT_OPEN; tencent=MarketDataError:Tencent minute/query only proves 20261203; requested 20260827; eastmoney_trends2=MarketDataError:Eastmoney trends2 requires the exact five target minutes; missing 11:00,11:01,11:02,11:03,11:04 for 20260827)"
           },
           "t_day_validation": {
             "status": "VERIFIED",
@@ -16317,7 +16329,7 @@
                 "date": "20260827",
                 "result": "UNVERIFIABLE",
                 "reason": "exit_market_data_unavailable",
-                "attempt_count": 69
+                "attempt_count": 71
               }
             ],
             "actual_exit_at": null,
@@ -16338,7 +16350,7 @@
               "quantity_policy": "FROZEN_ORDER_SPEC"
             },
             "available_exit_minutes": [],
-            "exit_market_error": "market data providers failed (eastmoney=CIRCUIT_OPEN; tencent=MarketDataError:Tencent minute/query only proves 20261203; requested 20260827; eastmoney_trends2=HttpError)"
+            "exit_market_error": "market data providers failed (eastmoney=CIRCUIT_OPEN; tencent=MarketDataError:Tencent minute/query only proves 20261203; requested 20260827; eastmoney_trends2=MarketDataError:Eastmoney trends2 requires the exact five target minutes; missing 11:00,11:01,11:02,11:03,11:04 for 20260827)"
           },
           "t_day_validation": {
             "status": "VERIFIED",
@@ -18969,7 +18981,7 @@
                 "date": "20260828",
                 "result": "UNVERIFIABLE",
                 "reason": "exit_market_data_unavailable",
-                "attempt_count": 69
+                "attempt_count": 71
               }
             ],
             "actual_exit_at": null,
@@ -18990,7 +19002,7 @@
               "quantity_policy": "FROZEN_ORDER_SPEC"
             },
             "available_exit_minutes": [],
-            "exit_market_error": "market data providers failed (eastmoney=CIRCUIT_OPEN; tencent=MarketDataError:Tencent minute/query only proves 20261203; requested 20260828; eastmoney_trends2=HttpError)"
+            "exit_market_error": "market data providers failed (eastmoney=CIRCUIT_OPEN; tencent=MarketDataError:Tencent minute/query only proves 20261203; requested 20260828; eastmoney_trends2=MarketDataError:Eastmoney trends2 requires the exact five target minutes; missing 11:00,11:01,11:02,11:03,11:04 for 20260828)"
           },
           "t_day_validation": {
             "status": "VERIFIED",
@@ -19040,7 +19052,7 @@
                 "date": "20260828",
                 "result": "UNVERIFIABLE",
                 "reason": "exit_market_data_unavailable",
-                "attempt_count": 69
+                "attempt_count": 71
               }
             ],
             "actual_exit_at": null,
@@ -19060,7 +19072,7 @@
               "policy": "T_DAILY_UNADJUSTED_OPEN",
               "quantity_policy": "FROZEN_ORDER_SPEC"
             },
-            "exit_market_error": "market data providers failed (eastmoney=CIRCUIT_OPEN; tencent=MarketDataError:Tencent minute/query only proves 20261203; requested 20260828; eastmoney_trends2=HttpError)",
+            "exit_market_error": "market data providers failed (eastmoney=CIRCUIT_OPEN; tencent=MarketDataError:Tencent minute/query only proves 20261203; requested 20260828; eastmoney_trends2=MarketDataError:Eastmoney trends2 requires the exact five target minutes; missing 11:00,11:01,11:02,11:03,11:04 for 20260828)",
             "available_exit_minutes": []
           },
           "t_day_validation": {
@@ -19111,7 +19123,7 @@
                 "date": "20260828",
                 "result": "UNVERIFIABLE",
                 "reason": "exit_market_data_unavailable",
-                "attempt_count": 69
+                "attempt_count": 71
               }
             ],
             "actual_exit_at": null,
@@ -19131,7 +19143,7 @@
               "policy": "T_DAILY_UNADJUSTED_OPEN",
               "quantity_policy": "FROZEN_ORDER_SPEC"
             },
-            "exit_market_error": "market data providers failed (eastmoney=CIRCUIT_OPEN; tencent=MarketDataError:Tencent minute/query only proves 20261203; requested 20260828; eastmoney_trends2=HttpError)",
+            "exit_market_error": "market data providers failed (eastmoney=CIRCUIT_OPEN; tencent=MarketDataError:Tencent minute/query only proves 20261203; requested 20260828; eastmoney_trends2=MarketDataError:Eastmoney trends2 requires the exact five target minutes; missing 11:00,11:01,11:02,11:03,11:04 for 20260828)",
             "available_exit_minutes": []
           },
           "t_day_validation": {
@@ -19140,6 +19152,1086 @@
             "is_limit_up": true,
             "is_promoted": true
           }
+        }
+      }
+    },
+    {
+      "decision_date": "2026-12-03",
+      "buy_date": "2026-12-04",
+      "planned_exit_date": "2026-12-07",
+      "selection_status": "RANKED",
+      "model": {
+        "engine_version": "formal_ranking_engine_v2",
+        "selected_model_id": "transparent_shadow_champion_v2",
+        "selected_model_kind": "transparent_baseline",
+        "feature_schema_version": "formal_features_v2",
+        "label_schema_version": "training_dataset_v1",
+        "prediction_stage": "D_PRIOR",
+        "training_cutoff": null,
+        "calibrated": false,
+        "fallback_active": false,
+        "fallback_reason": null
+      },
+      "single_stock_research_schema_version": "single_stock_research_audit_v1",
+      "source_snapshots": [
+        {
+          "source_id": "a_top10",
+          "url": "https://raw.githubusercontent.com/njedu2023-prog/a-top10/c5d62f8a987e48a1bc2d3838b0d896c65d40ad94/outputs/learning/pred_top10_20261203.csv",
+          "decision_date": "20261203",
+          "content_sha256": "750e953c6335c731395712356569d051c251914ed4ff6570b3328e98d0a81068",
+          "repository_commit_sha": "c5d62f8a987e48a1bc2d3838b0d896c65d40ad94",
+          "generated_at": "2026-12-03T13:47:25Z",
+          "row_count": 10,
+          "ranked_rows": [
+            {
+              "rank": 1,
+              "ts_code": "002246.SZ",
+              "name": "北化股份"
+            },
+            {
+              "rank": 2,
+              "ts_code": "002226.SZ",
+              "name": "江南化工"
+            },
+            {
+              "rank": 3,
+              "ts_code": "605289.SH",
+              "name": "罗曼股份"
+            },
+            {
+              "rank": 4,
+              "ts_code": "603206.SH",
+              "name": "嘉环科技"
+            },
+            {
+              "rank": 5,
+              "ts_code": "002407.SZ",
+              "name": "多氟多"
+            },
+            {
+              "rank": 6,
+              "ts_code": "600378.SH",
+              "name": "昊华科技"
+            },
+            {
+              "rank": 7,
+              "ts_code": "600500.SH",
+              "name": "中化国际"
+            },
+            {
+              "rank": 8,
+              "ts_code": "002096.SZ",
+              "name": "易普力"
+            },
+            {
+              "rank": 9,
+              "ts_code": "002037.SZ",
+              "name": "保利联合"
+            },
+            {
+              "rank": 10,
+              "ts_code": "002971.SZ",
+              "name": "和远气体"
+            }
+          ]
+        },
+        {
+          "source_id": "premium_top10",
+          "url": "https://raw.githubusercontent.com/njedu2023-prog/top10-decision/805bb71f9f0e8a317582cc9159d68b8cdde04987/outputs/premium/premium_top10_20261203.csv",
+          "decision_date": "20261203",
+          "content_sha256": "f48e3984c086d56b4337231c471b7c6a0df40dbfdf0bb0e30177a9d44d133492",
+          "repository_commit_sha": "805bb71f9f0e8a317582cc9159d68b8cdde04987",
+          "generated_at": "2026-12-03T11:54:07Z",
+          "row_count": 10,
+          "ranked_rows": [
+            {
+              "rank": 1,
+              "ts_code": "002246.SZ",
+              "name": "北化股份"
+            },
+            {
+              "rank": 2,
+              "ts_code": "002226.SZ",
+              "name": "江南化工"
+            },
+            {
+              "rank": 3,
+              "ts_code": "002037.SZ",
+              "name": "保利联合"
+            },
+            {
+              "rank": 4,
+              "ts_code": "002642.SZ",
+              "name": "荣联科技"
+            },
+            {
+              "rank": 5,
+              "ts_code": "603206.SH",
+              "name": "嘉环科技"
+            },
+            {
+              "rank": 6,
+              "ts_code": "002407.SZ",
+              "name": "多氟多"
+            },
+            {
+              "rank": 7,
+              "ts_code": "000536.SZ",
+              "name": "华映科技"
+            },
+            {
+              "rank": 8,
+              "ts_code": "002767.SZ",
+              "name": "先锋电子"
+            },
+            {
+              "rank": 9,
+              "ts_code": "600378.SH",
+              "name": "昊华科技"
+            },
+            {
+              "rank": 10,
+              "ts_code": "003002.SZ",
+              "name": "壶化股份"
+            }
+          ]
+        },
+        {
+          "source_id": "decision_table",
+          "url": "https://raw.githubusercontent.com/njedu2023-prog/top10-decision/805bb71f9f0e8a317582cc9159d68b8cdde04987/outputs/decision/action_plan_20261204.json",
+          "decision_date": "20261203",
+          "content_sha256": "9f6cb002db17e8e05c29f1b8b62bf29544911c6cce0a14b5e8ad21fcd6233a0b",
+          "repository_commit_sha": "805bb71f9f0e8a317582cc9159d68b8cdde04987",
+          "generated_at": "2026-12-03T12:05:05+00:00",
+          "row_count": 10,
+          "ranked_rows": [
+            {
+              "rank": 1,
+              "ts_code": "003007.SZ",
+              "name": "直真科技"
+            },
+            {
+              "rank": 2,
+              "ts_code": "603583.SH",
+              "name": "捷昌驱动"
+            },
+            {
+              "rank": 3,
+              "ts_code": "000062.SZ",
+              "name": "深圳华强"
+            },
+            {
+              "rank": 4,
+              "ts_code": "002388.SZ",
+              "name": "新亚制程"
+            },
+            {
+              "rank": 5,
+              "ts_code": "000525.SZ",
+              "name": "红太阳"
+            },
+            {
+              "rank": 6,
+              "ts_code": "002642.SZ",
+              "name": "荣联科技"
+            },
+            {
+              "rank": 7,
+              "ts_code": "603206.SH",
+              "name": "嘉环科技"
+            },
+            {
+              "rank": 8,
+              "ts_code": "002065.SZ",
+              "name": "东华软件"
+            },
+            {
+              "rank": 9,
+              "ts_code": "600198.SH",
+              "name": "大唐电信"
+            },
+            {
+              "rank": 10,
+              "ts_code": "000536.SZ",
+              "name": "华映科技"
+            }
+          ]
+        }
+      ],
+      "market_data_provenance": {
+        "daily_features": {
+          "603206.SH": {
+            "providers": [
+              "TENCENT"
+            ],
+            "price_adjustments": [
+              "QFQ"
+            ],
+            "bar_count": 100
+          }
+        }
+      },
+      "intersection_count": 1,
+      "candidates": [
+        {
+          "candidate_id": "20261203:603206.SH",
+          "symbol": "603206.SH",
+          "name": "嘉环科技",
+          "stage_transition": "2→3",
+          "industry": "通信服务",
+          "d_close": 18.47,
+          "mechanism_limit_pct": 10.0,
+          "estimated_up_limit": 20.32,
+          "model": {
+            "engine_version": "formal_ranking_engine_v2",
+            "selected_model_id": "transparent_shadow_champion_v2",
+            "selected_model_kind": "transparent_baseline",
+            "feature_schema_version": "formal_features_v2",
+            "label_schema_version": "training_dataset_v1",
+            "prediction_stage": "D_PRIOR",
+            "training_cutoff": null,
+            "calibrated": false,
+            "fallback_active": false,
+            "fallback_reason": null
+          },
+          "prediction": {
+            "model_id": "transparent_shadow_champion_v2",
+            "model_kind": "transparent_baseline",
+            "feature_schema_version": "formal_features_v2",
+            "prediction_stage": "D_PRIOR",
+            "as_of": "2026-12-03",
+            "calibrated": false,
+            "fill_probability": 1.0,
+            "conditional_net_return_mean": 0.006460732972521279,
+            "conditional_net_return_p10": -0.09775344382696066,
+            "conditional_net_return_p50": 0.006460732972521279,
+            "conditional_net_return_p90": 0.11067490977200323,
+            "exit_delay_probability": 0.17519230408802214,
+            "expected_exit_delay_days": 1.886738737662042,
+            "promotion_probability": 0.38516197608441993,
+            "expected_shortfall": 0.13625232426021044,
+            "uncertainty": 0.10020751678401232,
+            "risk_adjusted_utility": -0.02955568117619907,
+            "feature_coverage": null,
+            "gate_decision": "NO_TRADE",
+            "gate_reasons": [
+              "conditional_return_lcb_not_positive",
+              "risk_adjusted_utility_not_positive"
+            ]
+          },
+          "single_stock_research": {
+            "schema_version": "single_stock_research_audit_v1",
+            "decision_effect": "AUDIT_ONLY_NO_RANKING_OR_GATE_EFFECT",
+            "availability": "AVAILABLE",
+            "unavailable_reason": null,
+            "decision_date": "20261203",
+            "decision_asof": "2026-12-03T23:48:51+08:00",
+            "ts_code": "603206.SH",
+            "single_stock": {
+              "schema_version": "single_stock_snapshot_v3",
+              "selection_rule": "STRICT_THREE_TABLE_INTERSECTION",
+              "ts_code": "603206.SH",
+              "name": "嘉环科技",
+              "decision_date": "20261203",
+              "decision_asof": "2026-12-03T23:48:51+08:00",
+              "source_ranks": {
+                "a_top10": 4,
+                "premium_top10": 5,
+                "decision_table": 7
+              },
+              "facts": {
+                "classification.industry": {
+                  "value": "通信服务",
+                  "missing_reason": null,
+                  "unit": null,
+                  "provenance": {
+                    "provider": "FROZEN_THREE_SOURCE_ROWS",
+                    "dataset_version": "candidate_facts_v1",
+                    "known_at": "2026-12-03T23:48:51+08:00",
+                    "fetched_at": "2026-12-03T23:48:51+08:00",
+                    "content_sha256": "40d4a24b7e446860729e66c953569681934c7d1b38cfbf55a22c58a44d0596aa",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "classification.stage_transition": {
+                  "value": "2→3",
+                  "missing_reason": null,
+                  "unit": null,
+                  "provenance": {
+                    "provider": "FROZEN_THREE_SOURCE_ROWS",
+                    "dataset_version": "candidate_facts_v1",
+                    "known_at": "2026-12-03T23:48:51+08:00",
+                    "fetched_at": "2026-12-03T23:48:51+08:00",
+                    "content_sha256": "40d4a24b7e446860729e66c953569681934c7d1b38cfbf55a22c58a44d0596aa",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "execution.board_lot": {
+                  "value": 100,
+                  "missing_reason": null,
+                  "unit": "SHARES",
+                  "provenance": {
+                    "provider": "SYSTEM_POLICY",
+                    "dataset_version": "system_config_v1",
+                    "known_at": "2026-12-03T23:48:51+08:00",
+                    "fetched_at": "2026-12-03T23:48:51+08:00",
+                    "content_sha256": "6661228d635cf22f2c90abeff971318369b838e16e4b6c6c514843700eda0067",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "execution.max_order_shares": {
+                  "value": 4900,
+                  "missing_reason": null,
+                  "unit": "SHARES",
+                  "provenance": {
+                    "provider": "SYSTEM_POLICY",
+                    "dataset_version": "system_config_v1",
+                    "known_at": "2026-12-03T23:48:51+08:00",
+                    "fetched_at": "2026-12-03T23:48:51+08:00",
+                    "content_sha256": "6661228d635cf22f2c90abeff971318369b838e16e4b6c6c514843700eda0067",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "market.d_close": {
+                  "value": 18.47,
+                  "missing_reason": null,
+                  "unit": "CNY_PER_SHARE",
+                  "provenance": {
+                    "provider": "FROZEN_THREE_SOURCE_ROWS",
+                    "dataset_version": "candidate_facts_v1",
+                    "known_at": "2026-12-03T23:48:51+08:00",
+                    "fetched_at": "2026-12-03T23:48:51+08:00",
+                    "content_sha256": "40d4a24b7e446860729e66c953569681934c7d1b38cfbf55a22c58a44d0596aa",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "market.limit_up_mechanism_pct": {
+                  "value": 10.0,
+                  "missing_reason": null,
+                  "unit": "PERCENT",
+                  "provenance": {
+                    "provider": "FROZEN_THREE_SOURCE_ROWS",
+                    "dataset_version": "candidate_facts_v1",
+                    "known_at": "2026-12-03T23:48:51+08:00",
+                    "fetched_at": "2026-12-03T23:48:51+08:00",
+                    "content_sha256": "40d4a24b7e446860729e66c953569681934c7d1b38cfbf55a22c58a44d0596aa",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "market.limit_up_price": {
+                  "value": 20.32,
+                  "missing_reason": null,
+                  "unit": "CNY_PER_SHARE",
+                  "provenance": {
+                    "provider": "FROZEN_THREE_SOURCE_ROWS",
+                    "dataset_version": "candidate_facts_v1",
+                    "known_at": "2026-12-03T23:48:51+08:00",
+                    "fetched_at": "2026-12-03T23:48:51+08:00",
+                    "content_sha256": "40d4a24b7e446860729e66c953569681934c7d1b38cfbf55a22c58a44d0596aa",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "market.price_tick": {
+                  "value": 0.01,
+                  "missing_reason": null,
+                  "unit": "CNY_PER_SHARE",
+                  "provenance": {
+                    "provider": "SYSTEM_POLICY",
+                    "dataset_version": "system_config_v1",
+                    "known_at": "2026-12-03T23:48:51+08:00",
+                    "fetched_at": "2026-12-03T23:48:51+08:00",
+                    "content_sha256": "6661228d635cf22f2c90abeff971318369b838e16e4b6c6c514843700eda0067",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "market.pricing_verified": {
+                  "value": null,
+                  "missing_reason": "POINT_IN_TIME_PRICING_CROSS_CHECK_INCOMPLETE",
+                  "unit": null,
+                  "provenance": {
+                    "provider": "FROZEN_SOURCE_AND_POINT_IN_TIME_SECURITY_MASTER",
+                    "dataset_version": "pricing_cross_check_v1",
+                    "known_at": "2026-12-03T23:48:51+08:00",
+                    "fetched_at": "2026-12-03T23:48:51+08:00",
+                    "content_sha256": "e21666de612dcef9822b8b248e618c1263528592cb7d21561d6758472dd64155",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "research.limit_lifecycle_input": {
+                  "value": {
+                    "bar_count": 240,
+                    "bars_content_sha256": "bd7b2402f3664afc61768828f96d1b4d824492f9f82f75d38142d09096c67efb",
+                    "decision_date": "20261203",
+                    "fetch_failed": false,
+                    "minute_artifact": {
+                      "artifact_schema_version": "single_stock_minute_archive_v1",
+                      "artifact_sha256": "2a2188c972c32d6ce3ca4a76dce059e616f6e4778f0a1e6f848be337ee08359a",
+                      "bar_count": 240,
+                      "bar_schema_version": "canonical_ohlcv_minute_v1",
+                      "bars_content_sha256": "bd7b2402f3664afc61768828f96d1b4d824492f9f82f75d38142d09096c67efb",
+                      "captured_at": "2026-12-03T23:48:51+08:00",
+                      "content_encoding": "gzip",
+                      "decision_date": "20261203",
+                      "full_session": true,
+                      "providers": [
+                        "EASTMONEY"
+                      ],
+                      "relative_path": "2026/20261203/603206.SH/2a2188c972c32d6ce3ca4a76dce059e616f6e4778f0a1e6f848be337ee08359a.json.gz",
+                      "schema_version": "single_stock_minute_archive_ref_v1",
+                      "ts_code": "603206.SH"
+                    },
+                    "providers": [
+                      "EASTMONEY"
+                    ],
+                    "ts_code": "603206.SH"
+                  },
+                  "missing_reason": null,
+                  "unit": null,
+                  "provenance": {
+                    "provider": "MARKET_MINUTE_ADAPTER",
+                    "dataset_version": "d_day_minute_close_proxy_v1",
+                    "known_at": "2026-12-03T23:48:51+08:00",
+                    "fetched_at": "2026-12-03T23:48:51+08:00",
+                    "content_sha256": "1c018f031414e1998b1a62df57dddb735b121466b55386a5fd334693c5a3e1bc",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "security.board": {
+                  "value": null,
+                  "missing_reason": "NO_POINT_IN_TIME_SECURITY_RECORD",
+                  "unit": null,
+                  "provenance": {
+                    "provider": "LOCAL_POINT_IN_TIME_SECURITY_MASTER",
+                    "dataset_version": "bootstrap-20260809",
+                    "known_at": "2026-08-09T00:00:00+08:00",
+                    "fetched_at": "2026-08-09T00:00:00+08:00",
+                    "content_sha256": "c1415b2461739d276355e34fd1cca9affc8c206fdd1983ce856cd367f6163c3f",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "security.is_delisting_period": {
+                  "value": null,
+                  "missing_reason": "NO_POINT_IN_TIME_SECURITY_RECORD",
+                  "unit": null,
+                  "provenance": {
+                    "provider": "LOCAL_POINT_IN_TIME_SECURITY_MASTER",
+                    "dataset_version": "bootstrap-20260809",
+                    "known_at": "2026-08-09T00:00:00+08:00",
+                    "fetched_at": "2026-08-09T00:00:00+08:00",
+                    "content_sha256": "c1415b2461739d276355e34fd1cca9affc8c206fdd1983ce856cd367f6163c3f",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "security.is_st": {
+                  "value": null,
+                  "missing_reason": "NO_POINT_IN_TIME_SECURITY_RECORD",
+                  "unit": null,
+                  "provenance": {
+                    "provider": "LOCAL_POINT_IN_TIME_SECURITY_MASTER",
+                    "dataset_version": "bootstrap-20260809",
+                    "known_at": "2026-08-09T00:00:00+08:00",
+                    "fetched_at": "2026-08-09T00:00:00+08:00",
+                    "content_sha256": "c1415b2461739d276355e34fd1cca9affc8c206fdd1983ce856cd367f6163c3f",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "security.is_suspended": {
+                  "value": null,
+                  "missing_reason": "NO_POINT_IN_TIME_SECURITY_RECORD",
+                  "unit": null,
+                  "provenance": {
+                    "provider": "LOCAL_POINT_IN_TIME_SECURITY_MASTER",
+                    "dataset_version": "bootstrap-20260809",
+                    "known_at": "2026-08-09T00:00:00+08:00",
+                    "fetched_at": "2026-08-09T00:00:00+08:00",
+                    "content_sha256": "c1415b2461739d276355e34fd1cca9affc8c206fdd1983ce856cd367f6163c3f",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "security.price_limit_pct": {
+                  "value": null,
+                  "missing_reason": "NO_POINT_IN_TIME_SECURITY_RECORD",
+                  "unit": "PERCENT",
+                  "provenance": {
+                    "provider": "LOCAL_POINT_IN_TIME_SECURITY_MASTER",
+                    "dataset_version": "bootstrap-20260809",
+                    "known_at": "2026-08-09T00:00:00+08:00",
+                    "fetched_at": "2026-08-09T00:00:00+08:00",
+                    "content_sha256": "c1415b2461739d276355e34fd1cca9affc8c206fdd1983ce856cd367f6163c3f",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "security.price_tick": {
+                  "value": null,
+                  "missing_reason": "NO_POINT_IN_TIME_SECURITY_RECORD",
+                  "unit": "CNY_PER_SHARE",
+                  "provenance": {
+                    "provider": "LOCAL_POINT_IN_TIME_SECURITY_MASTER",
+                    "dataset_version": "bootstrap-20260809",
+                    "known_at": "2026-08-09T00:00:00+08:00",
+                    "fetched_at": "2026-08-09T00:00:00+08:00",
+                    "content_sha256": "c1415b2461739d276355e34fd1cca9affc8c206fdd1983ce856cd367f6163c3f",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "security.trading_rules_verified": {
+                  "value": null,
+                  "missing_reason": "NO_POINT_IN_TIME_SECURITY_RECORD",
+                  "unit": null,
+                  "provenance": {
+                    "provider": "LOCAL_POINT_IN_TIME_SECURITY_MASTER",
+                    "dataset_version": "bootstrap-20260809",
+                    "known_at": "2026-08-09T00:00:00+08:00",
+                    "fetched_at": "2026-08-09T00:00:00+08:00",
+                    "content_sha256": "c1415b2461739d276355e34fd1cca9affc8c206fdd1983ce856cd367f6163c3f",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                }
+              },
+              "hard_gate": {
+                "status": "UNKNOWN",
+                "reasons": [
+                  "REQUIRED_GATE_EVIDENCE_MISSING"
+                ],
+                "unknown_fields": [
+                  "security.is_suspended",
+                  "security.is_st",
+                  "security.is_delisting_period",
+                  "security.trading_rules_verified",
+                  "security.board",
+                  "security.price_limit_pct",
+                  "security.price_tick",
+                  "market.pricing_verified"
+                ]
+              }
+            },
+            "candidate_analysis": {
+              "availability": "AVAILABLE",
+              "payload": {
+                "candidate": {
+                  "action": {
+                    "missing_reason": null,
+                    "value": "SHADOW"
+                  },
+                  "action_reason": {
+                    "missing_reason": null,
+                    "value": "shadow_validation_all_intersection_candidates;policy_gate=NO_TRADE;conditional_return_lcb_not_positive;risk_adjusted_utility_not_positive;not_a_broker_order"
+                  },
+                  "rank": {
+                    "missing_reason": null,
+                    "value": 1
+                  }
+                },
+                "features": {
+                  "avg_amount_20d": {
+                    "missing_reason": "candidate.features.avg_amount_20d is missing",
+                    "value": null
+                  },
+                  "avg_volume_20d": {
+                    "missing_reason": null,
+                    "value": 145528.1
+                  },
+                  "cvar_loss_10pct": {
+                    "missing_reason": null,
+                    "value": 0.06092106317467274
+                  },
+                  "downside_volatility_20d": {
+                    "missing_reason": null,
+                    "value": 0.03150956848776555
+                  },
+                  "feature_asof_date": {
+                    "missing_reason": null,
+                    "value": "20261203"
+                  },
+                  "feature_coverage": {
+                    "missing_reason": null,
+                    "value": 1.0
+                  },
+                  "feature_schema_version": {
+                    "missing_reason": null,
+                    "value": "formal_features_v2"
+                  },
+                  "market_data_invalid_reasons": {
+                    "missing_reason": null,
+                    "value": []
+                  },
+                  "market_data_valid": {
+                    "missing_reason": null,
+                    "value": true
+                  },
+                  "max_drawdown_20d": {
+                    "missing_reason": null,
+                    "value": -0.14481409001956946
+                  },
+                  "rank_consensus": {
+                    "missing_reason": null,
+                    "value": 0.5185185185185186
+                  },
+                  "rank_disagreement": {
+                    "missing_reason": null,
+                    "value": 0.2771598064276994
+                  },
+                  "ret_1d": {
+                    "missing_reason": null,
+                    "value": 0.10005955926146504
+                  },
+                  "ret_20d": {
+                    "missing_reason": null,
+                    "value": 0.3918613413715146
+                  },
+                  "ret_5d": {
+                    "missing_reason": null,
+                    "value": 0.2305129913391073
+                  },
+                  "stage_transition": {
+                    "missing_reason": null,
+                    "value": "2→3"
+                  },
+                  "volatility_20d": {
+                    "missing_reason": null,
+                    "value": 0.05653705845041668
+                  }
+                },
+                "metrics": {
+                  "conditional_net_return_mean": {
+                    "missing_reason": null,
+                    "value": 0.006460732972521279
+                  },
+                  "conditional_net_return_q10": {
+                    "missing_reason": null,
+                    "value": -0.09775344382696066
+                  },
+                  "conditional_net_return_q50": {
+                    "missing_reason": null,
+                    "value": 0.006460732972521279
+                  },
+                  "conditional_net_return_q90": {
+                    "missing_reason": null,
+                    "value": 0.11067490977200323
+                  },
+                  "expected_delay_days": {
+                    "missing_reason": null,
+                    "value": 1.886738737662042
+                  },
+                  "expected_net_return": {
+                    "missing_reason": null,
+                    "value": 0.006460732972521279
+                  },
+                  "expected_shortfall_10pct": {
+                    "missing_reason": null,
+                    "value": 0.13625232426021044
+                  },
+                  "gate_decision": {
+                    "missing_reason": null,
+                    "value": "NO_TRADE"
+                  },
+                  "gate_reasons": {
+                    "missing_reason": null,
+                    "value": [
+                      "conditional_return_lcb_not_positive",
+                      "risk_adjusted_utility_not_positive"
+                    ]
+                  },
+                  "model_id": {
+                    "missing_reason": null,
+                    "value": "transparent_shadow_champion_v2"
+                  },
+                  "model_stage": {
+                    "missing_reason": null,
+                    "value": "CHAMPION_BASELINE"
+                  },
+                  "p_exit_delay": {
+                    "missing_reason": null,
+                    "value": 0.17519230408802214
+                  },
+                  "p_promotion": {
+                    "missing_reason": null,
+                    "value": 0.38516197608441993
+                  },
+                  "prediction_schema_version": {
+                    "missing_reason": null,
+                    "value": "ranking_prediction_v2"
+                  },
+                  "ranking_fallback": {
+                    "missing_reason": null,
+                    "value": false
+                  },
+                  "uncertainty": {
+                    "missing_reason": null,
+                    "value": 0.10020751678401232
+                  },
+                  "utility_score": {
+                    "missing_reason": null,
+                    "value": -0.02955568117619907
+                  }
+                }
+              },
+              "unavailable_reason": null
+            },
+            "order_spec": {
+              "availability": "AVAILABLE",
+              "payload": {
+                "decision_date": {
+                  "missing_reason": null,
+                  "value": "20261203"
+                },
+                "event_time": {
+                  "missing_reason": null,
+                  "value": "09:25"
+                },
+                "execution_mode": {
+                  "missing_reason": null,
+                  "value": "SHADOW_ONLY"
+                },
+                "limit_price": {
+                  "missing_reason": null,
+                  "value": 20.32
+                },
+                "limit_price_policy": {
+                  "missing_reason": null,
+                  "value": "FROZEN_D_LIMIT_UP_MARKETABLE_LIMIT"
+                },
+                "lot_size": {
+                  "missing_reason": null,
+                  "value": 100
+                },
+                "maximum_reserved_cash_cny": {
+                  "missing_reason": null,
+                  "value": 99598.86608
+                },
+                "order_type": {
+                  "missing_reason": null,
+                  "value": "LIMIT"
+                },
+                "phase": {
+                  "missing_reason": null,
+                  "value": "OPENING_CALL_AUCTION"
+                },
+                "price_limit_source": {
+                  "missing_reason": null,
+                  "value": "DECISION_FROZEN_LIMIT_PRICE"
+                },
+                "quantity_unit": {
+                  "missing_reason": null,
+                  "value": "SHARES"
+                },
+                "schema_version": {
+                  "missing_reason": null,
+                  "value": "shadow_order_spec_v1"
+                },
+                "side": {
+                  "missing_reason": null,
+                  "value": "BUY"
+                },
+                "slot_capital_cny": {
+                  "missing_reason": null,
+                  "value": 100000.0
+                },
+                "submitted_qty": {
+                  "missing_reason": null,
+                  "value": 4900
+                },
+                "trade_date": {
+                  "missing_reason": null,
+                  "value": "20261204"
+                }
+              },
+              "unavailable_reason": null
+            },
+            "limit_lifecycle": {
+              "availability": "AVAILABLE",
+              "payload": {
+                "break_count": 0,
+                "closed_at_limit": false,
+                "coverage_ratio": 1.0,
+                "decision_date": "20261203",
+                "evidence_level": "MINUTE_CLOSE_PROXY",
+                "expected_minutes": 240,
+                "first_seal_time": null,
+                "invalid_reasons": [],
+                "last_seal_time": null,
+                "limit_price": 20.32,
+                "observed_minutes": 240,
+                "one_price_limit_proxy": false,
+                "price_tick": 0.01,
+                "reseal_count": 0,
+                "schema_version": "limit_lifecycle_v1",
+                "sealed_minutes": 0,
+                "tail_sealed_minutes": 0,
+                "touched_limit": false,
+                "valid": true
+              },
+              "unavailable_reason": null
+            },
+            "snapshot_sha256": "936090e146080a789014521d207d61e3006c9f1d111fb9b16615b1e9aa7425a8"
+          },
+          "t_day_validation": {
+            "status": "PENDING",
+            "t_return": null,
+            "is_limit_up": null,
+            "is_promoted": null
+          },
+          "rank": 1,
+          "model_score": -0.02955568117619907,
+          "action": "SHADOW",
+          "action_reason": "shadow_validation_all_intersection_candidates;policy_gate=NO_TRADE;conditional_return_lcb_not_positive;risk_adjusted_utility_not_positive;not_a_broker_order",
+          "action_audit": [],
+          "policy_decision": {
+            "trade_eligible": false,
+            "broker_order_created": false
+          },
+          "source_ranks": {
+            "a_top10": 4,
+            "premium_top10": 5,
+            "decision_table": 7
+          },
+          "metrics": {
+            "p_fill_0925": 1.0,
+            "expected_gross_return": 0.008080732972521279,
+            "expected_net_return": 0.006460732972521279,
+            "cvar_loss_10pct": 0.06092106317467274,
+            "p_exit_delay": 0.17519230408802214,
+            "uncertainty": 0.10020751678401232,
+            "estimated_round_trip_rate": 0.00162,
+            "utility_score": -0.02955568117619907,
+            "missing_fraction": 0.0,
+            "policy_trade_eligible": false,
+            "prediction": {
+              "schema_version": "ranking_prediction_v2",
+              "model_id": "transparent_shadow_champion_v2",
+              "model_stage": "CHAMPION_BASELINE",
+              "feature_schema_version": "formal_features_v2",
+              "prediction_status": "SCORED",
+              "p_fill": 1.0,
+              "expected_fill_ratio": 1.0,
+              "conditional_net_return_mean": 0.006460732972521279,
+              "conditional_net_return_q10": -0.09775344382696066,
+              "conditional_net_return_q50": 0.006460732972521279,
+              "conditional_net_return_q90": 0.11067490977200323,
+              "p_exit_delay": 0.17519230408802214,
+              "expected_delay_days": 1.886738737662042,
+              "p_promotion": 0.38516197608441993,
+              "uncertainty": 0.10020751678401232,
+              "expected_shortfall": 0.13625232426021044,
+              "utility": -0.02955568117619907,
+              "gate_decision": "NO_TRADE",
+              "gate_reasons": [
+                "conditional_return_lcb_not_positive",
+                "risk_adjusted_utility_not_positive"
+              ],
+              "ranking_fallback": false
+            },
+            "model_id": "transparent_shadow_champion_v2",
+            "model_stage": "CHAMPION_BASELINE",
+            "feature_schema_version": "formal_features_v2",
+            "prediction_schema_version": "ranking_prediction_v2",
+            "expected_fill_ratio": 1.0,
+            "conditional_net_return_mean": 0.006460732972521279,
+            "conditional_net_return_q10": -0.09775344382696066,
+            "conditional_net_return_q50": 0.006460732972521279,
+            "conditional_net_return_q90": 0.11067490977200323,
+            "expected_shortfall_10pct": 0.13625232426021044,
+            "expected_delay_days": 1.886738737662042,
+            "p_promotion": 0.38516197608441993,
+            "gate_decision": "NO_TRADE",
+            "gate_reasons": [
+              "conditional_return_lcb_not_positive",
+              "risk_adjusted_utility_not_positive"
+            ],
+            "ranking_fallback": false,
+            "model_resolution_fallback": false,
+            "model_resolution_reason": null
+          },
+          "features": {
+            "ret_1d": 0.10005955926146504,
+            "ret_3d": 0.11131167268351372,
+            "ret_5d": 0.2305129913391073,
+            "ret_10d": 0.33840579710144914,
+            "ret_20d": 0.3918613413715146,
+            "volatility_5d": 0.06747522967124178,
+            "volatility_20d": 0.05653705845041668,
+            "downside_volatility_20d": 0.03150956848776555,
+            "atr_14d": 0.07722948410549926,
+            "amplitude_20d": 0.06777381150584502,
+            "cvar_loss_10pct": 0.06092106317467274,
+            "max_drawdown_20d": -0.14481409001956946,
+            "avg_amount_20d": null,
+            "avg_volume_20d": 145528.1,
+            "avg_turnover_20d": null,
+            "bar_count": 100.0,
+            "market_data_providers": [
+              "TENCENT"
+            ],
+            "daily_price_adjustments": [
+              "QFQ"
+            ],
+            "rank_percentile_a_top10": 0.6666666666666667,
+            "rank_percentile_premium_top10": 0.5555555555555556,
+            "rank_percentile_decision_table": 0.33333333333333337,
+            "rank_consensus": 0.5185185185185186,
+            "rank_disagreement": 0.2771598064276994,
+            "rank_borda": 0.5666666666666667,
+            "stage_transition": "2→3",
+            "stage_from": 2.0,
+            "stage_to": 3.0,
+            "stage_is_2_to_3": 1.0,
+            "stage_is_3_to_4": 0.0,
+            "src_a_top10__StrengthScore": 58.478919,
+            "src_a_top10__ThemeBoost": 0.0164,
+            "src_a_top10__auction_strength_score": 1.0,
+            "src_a_top10__final_score": 0.420431,
+            "src_a_top10__intraday_available": 1.0,
+            "src_a_top10__intraday_confidence_score": 1.0,
+            "src_a_top10__intraday_hard_risk_flag": 0.0,
+            "src_a_top10__intraday_quality_score": 0.858,
+            "src_a_top10__intraday_risk_score": 0.07,
+            "src_a_top10__intraday_soft_risk_score": 0.07,
+            "src_a_top10__late_withdraw_score": 0.0,
+            "src_a_top10__limit_times": 2.0,
+            "src_a_top10__open_board_count": 0.0,
+            "src_a_top10__p_limit_up_calibrated": 0.4443375767110498,
+            "src_a_top10__prob_final": 0.4443375767110498,
+            "src_a_top10__rank_score": 0.4443375767110498,
+            "src_a_top10__regime_score": 0.55,
+            "src_a_top10__regime_smooth": 0.55,
+            "src_a_top10__reseal_score": 0.65,
+            "src_a_top10__stage_prior": 0.35,
+            "src_a_top10__stage_quality_weight": 0.92,
+            "src_a_top10__stage_risk_penalty": 0.000825,
+            "src_premium_top10__auction_amount": 17677637.0,
+            "src_premium_top10__factor_auction_available": 1.0,
+            "src_premium_top10__factor_auction_strength": 1.0,
+            "src_premium_top10__factor_intraday_quality": 0.858,
+            "src_premium_top10__factor_intraday_risk_penalty": 0.046900000000000004,
+            "src_premium_top10__is_st_like": 0.0,
+            "src_premium_top10__max_drawdown_20d": -0.14481409001956946,
+            "src_premium_top10__mkt_amount_sum": 1643185486.25018,
+            "src_premium_top10__mkt_avg_ret": 0.007021572296133669,
+            "src_premium_top10__mkt_median_ret": 0.005548713738368849,
+            "src_premium_top10__mkt_strong_ratio": 0.021169716541083603,
+            "src_premium_top10__mkt_touch_strong_ratio": 0.040365984930032295,
+            "src_premium_top10__mkt_up_ratio": 0.6338356655902404,
+            "src_premium_top10__premium_final_score": 56.4295,
+            "src_premium_top10__premium_rank_score": 63.0613,
+            "src_premium_top10__r_p05": -0.10243202540680944,
+            "src_premium_top10__r_p25": -0.025990290816334628,
+            "src_premium_top10__r_p50": 0.027143557015070697,
+            "src_premium_top10__r_p75": 0.08027740484647602,
+            "src_premium_top10__r_p95": 0.15671913943695223,
+            "src_premium_top10__risk_penalty_score": 0.13955,
+            "src_premium_top10__score_ev": 0.420431,
+            "src_premium_top10__t1_accept_prob_blend": 0.490917,
+            "src_premium_top10__t1_accept_score": 50.0,
+            "src_premium_top10__t1_big_drawdown_prob_blend": 0.157665,
+            "src_premium_top10__t1_fail_prob_blend": 0.502341,
+            "src_premium_top10__t_close_ret_pred": 0.06067173897167112,
+            "src_premium_top10__t_intraday_ret_pred": 0.08453712725138854,
+            "src_premium_top10__t_limitup_prob_calibrated": 0.509375,
+            "src_premium_top10__t_up_attack_score": 77.8675,
+            "src_premium_top10__tail_risk_score": 0.2345647809445089,
+            "src_premium_top10__turnover_rate": 1.3424,
+            "src_premium_top10__turnover_rate_f": 4.2531,
+            "src_premium_top10__volatility_10d": 0.05972289315742188,
+            "src_premium_top10__volatility_20d": 0.05653705845041668,
+            "src_premium_top10__volatility_5d": 0.06747522967124178,
+            "src_premium_top10__volume_ratio": 0.17,
+            "src_decision_table__decision_cost": 0.00209864,
+            "src_decision_table__decision_e_ret": 0.0209430488,
+            "src_decision_table__decision_ev": -0.0022094338,
+            "src_decision_table__decision_p_fill": 0.7211754846,
+            "src_decision_table__decision_risk_penalty": 0.0152144072,
+            "src_decision_table__mechanism_limit_pct": 10.0,
+            "src_decision_table__path_data_coverage": 1.0,
+            "src_decision_table__path_strength_delta": 0.1793645276,
+            "src_decision_table__path_strength_latest": 1.0,
+            "src_decision_table__predicted_big_loss_probability": 0.4253414108,
+            "src_decision_table__predicted_continuation_limit_up_probability": 0.3354520347,
+            "src_decision_table__predicted_exit_probability": 0.9951207035,
+            "src_decision_table__predicted_fill_probability": 0.1476570787,
+            "src_decision_table__predicted_net_return": -0.0193650241,
+            "src_decision_table__predicted_profit_probability": 0.3526434204,
+            "src_decision_table__predicted_return_lcb": -0.110819562,
+            "src_decision_table__predicted_return_ucb": 0.0951855847,
+            "src_decision_table__same_industry_stage_count": 1.0,
+            "src_decision_table__stage_recent_promotion_rate": 0.1923076923,
+            "src_decision_table__stage_recent_promotion_samples": 104.0,
+            "src_decision_table__predicted_exit_delay_probability": 0.004879296499999963,
+            "source_strength": 0.5203817084389842,
+            "feature_schema_version": "formal_features_v2",
+            "feature_asof_date": "20261203",
+            "feature_coverage": 1.0,
+            "market_data_valid": true,
+            "market_data_invalid_reasons": []
+          }
+        }
+      ],
+      "rank_slots": {
+        "1": {
+          "candidate_id": "20261203:603206.SH",
+          "status": "PENDING_BUY",
+          "reason": "waiting_for_t_daily_open",
+          "buy": null,
+          "exit": null,
+          "pnl": null,
+          "diagnostics": {},
+          "t_day_validation": {
+            "status": "PENDING",
+            "t_return": null,
+            "is_limit_up": null,
+            "is_promoted": null
+          }
+        },
+        "2": {
+          "candidate_id": null,
+          "status": "NOT_AVAILABLE",
+          "reason": "NO_CANDIDATE_FOR_FIXED_RANK",
+          "buy": null,
+          "exit": null,
+          "pnl": null,
+          "t_day_validation": null
+        },
+        "3": {
+          "candidate_id": null,
+          "status": "NOT_AVAILABLE",
+          "reason": "NO_CANDIDATE_FOR_FIXED_RANK",
+          "buy": null,
+          "exit": null,
+          "pnl": null,
+          "t_day_validation": null
         }
       }
     }
@@ -19492,6 +20584,33 @@
           "is_final": false,
           "daily_return": null,
           "return_date": "2026-08-28",
+          "equity_index": 0.9992810004921231
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "decision_date": "2026-12-03",
+      "ranks": {
+        "1": {
+          "state": "PENDING_BUY",
+          "is_final": false,
+          "daily_return": null,
+          "return_date": "2026-12-07",
+          "equity_index": 1.0034444131996811
+        },
+        "2": {
+          "state": "CASH",
+          "is_final": true,
+          "daily_return": 0.0,
+          "return_date": "2026-12-07",
+          "equity_index": 0.7462686023240925
+        },
+        "3": {
+          "state": "CASH",
+          "is_final": true,
+          "daily_return": 0.0,
+          "return_date": "2026-12-07",
           "equity_index": 0.9992810004921231
         }
       }
@@ -28933,6 +30052,680 @@
           "return_date": "2026-08-28"
         }
       ]
+    },
+    {
+      "decision_date": "2026-12-03",
+      "buy_date": "2026-12-04",
+      "planned_exit_date": "2026-12-07",
+      "return_date": null,
+      "candidate_count": 1,
+      "final_count": 0,
+      "pending_count": 1,
+      "profitable_count": 0,
+      "portfolio_return": null,
+      "result": "PENDING",
+      "is_final": false,
+      "is_provisional": false,
+      "model": {
+        "engine_version": "formal_ranking_engine_v2",
+        "selected_model_id": "transparent_shadow_champion_v2",
+        "selected_model_kind": "transparent_baseline",
+        "feature_schema_version": "formal_features_v2",
+        "label_schema_version": "training_dataset_v1",
+        "prediction_stage": "D_PRIOR",
+        "training_cutoff": null,
+        "calibrated": false,
+        "fallback_active": false,
+        "fallback_reason": null
+      },
+      "candidates": [
+        {
+          "candidate_id": "20261203:603206.SH",
+          "rank": 1,
+          "symbol": "603206.SH",
+          "name": "嘉环科技",
+          "stage_transition": "2→3",
+          "industry": "通信服务",
+          "d_close": 18.47,
+          "mechanism_limit_pct": 10.0,
+          "estimated_up_limit": 20.32,
+          "source_ranks": {
+            "a_top10": 4,
+            "premium_top10": 5,
+            "decision_table": 7
+          },
+          "model": {
+            "engine_version": "formal_ranking_engine_v2",
+            "selected_model_id": "transparent_shadow_champion_v2",
+            "selected_model_kind": "transparent_baseline",
+            "feature_schema_version": "formal_features_v2",
+            "label_schema_version": "training_dataset_v1",
+            "prediction_stage": "D_PRIOR",
+            "training_cutoff": null,
+            "calibrated": false,
+            "fallback_active": false,
+            "fallback_reason": null
+          },
+          "prediction": {
+            "model_id": "transparent_shadow_champion_v2",
+            "model_kind": "transparent_baseline",
+            "feature_schema_version": "formal_features_v2",
+            "prediction_stage": "D_PRIOR",
+            "as_of": "2026-12-03",
+            "calibrated": false,
+            "fill_probability": 1.0,
+            "conditional_net_return_mean": 0.006460732972521279,
+            "conditional_net_return_p10": -0.09775344382696066,
+            "conditional_net_return_p50": 0.006460732972521279,
+            "conditional_net_return_p90": 0.11067490977200323,
+            "exit_delay_probability": 0.17519230408802214,
+            "expected_exit_delay_days": 1.886738737662042,
+            "promotion_probability": 0.38516197608441993,
+            "expected_shortfall": 0.13625232426021044,
+            "uncertainty": 0.10020751678401232,
+            "risk_adjusted_utility": -0.02955568117619907,
+            "feature_coverage": null,
+            "gate_decision": "NO_TRADE",
+            "gate_reasons": [
+              "conditional_return_lcb_not_positive",
+              "risk_adjusted_utility_not_positive"
+            ]
+          },
+          "single_stock_research": {
+            "schema_version": "single_stock_research_audit_v1",
+            "decision_effect": "AUDIT_ONLY_NO_RANKING_OR_GATE_EFFECT",
+            "availability": "AVAILABLE",
+            "unavailable_reason": null,
+            "decision_date": "20261203",
+            "decision_asof": "2026-12-03T23:48:51+08:00",
+            "ts_code": "603206.SH",
+            "single_stock": {
+              "schema_version": "single_stock_snapshot_v3",
+              "selection_rule": "STRICT_THREE_TABLE_INTERSECTION",
+              "ts_code": "603206.SH",
+              "name": "嘉环科技",
+              "decision_date": "20261203",
+              "decision_asof": "2026-12-03T23:48:51+08:00",
+              "source_ranks": {
+                "a_top10": 4,
+                "premium_top10": 5,
+                "decision_table": 7
+              },
+              "facts": {
+                "classification.industry": {
+                  "value": "通信服务",
+                  "missing_reason": null,
+                  "unit": null,
+                  "provenance": {
+                    "provider": "FROZEN_THREE_SOURCE_ROWS",
+                    "dataset_version": "candidate_facts_v1",
+                    "known_at": "2026-12-03T23:48:51+08:00",
+                    "fetched_at": "2026-12-03T23:48:51+08:00",
+                    "content_sha256": "40d4a24b7e446860729e66c953569681934c7d1b38cfbf55a22c58a44d0596aa",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "classification.stage_transition": {
+                  "value": "2→3",
+                  "missing_reason": null,
+                  "unit": null,
+                  "provenance": {
+                    "provider": "FROZEN_THREE_SOURCE_ROWS",
+                    "dataset_version": "candidate_facts_v1",
+                    "known_at": "2026-12-03T23:48:51+08:00",
+                    "fetched_at": "2026-12-03T23:48:51+08:00",
+                    "content_sha256": "40d4a24b7e446860729e66c953569681934c7d1b38cfbf55a22c58a44d0596aa",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "execution.board_lot": {
+                  "value": 100,
+                  "missing_reason": null,
+                  "unit": "SHARES",
+                  "provenance": {
+                    "provider": "SYSTEM_POLICY",
+                    "dataset_version": "system_config_v1",
+                    "known_at": "2026-12-03T23:48:51+08:00",
+                    "fetched_at": "2026-12-03T23:48:51+08:00",
+                    "content_sha256": "6661228d635cf22f2c90abeff971318369b838e16e4b6c6c514843700eda0067",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "execution.max_order_shares": {
+                  "value": 4900,
+                  "missing_reason": null,
+                  "unit": "SHARES",
+                  "provenance": {
+                    "provider": "SYSTEM_POLICY",
+                    "dataset_version": "system_config_v1",
+                    "known_at": "2026-12-03T23:48:51+08:00",
+                    "fetched_at": "2026-12-03T23:48:51+08:00",
+                    "content_sha256": "6661228d635cf22f2c90abeff971318369b838e16e4b6c6c514843700eda0067",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "market.d_close": {
+                  "value": 18.47,
+                  "missing_reason": null,
+                  "unit": "CNY_PER_SHARE",
+                  "provenance": {
+                    "provider": "FROZEN_THREE_SOURCE_ROWS",
+                    "dataset_version": "candidate_facts_v1",
+                    "known_at": "2026-12-03T23:48:51+08:00",
+                    "fetched_at": "2026-12-03T23:48:51+08:00",
+                    "content_sha256": "40d4a24b7e446860729e66c953569681934c7d1b38cfbf55a22c58a44d0596aa",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "market.limit_up_mechanism_pct": {
+                  "value": 10.0,
+                  "missing_reason": null,
+                  "unit": "PERCENT",
+                  "provenance": {
+                    "provider": "FROZEN_THREE_SOURCE_ROWS",
+                    "dataset_version": "candidate_facts_v1",
+                    "known_at": "2026-12-03T23:48:51+08:00",
+                    "fetched_at": "2026-12-03T23:48:51+08:00",
+                    "content_sha256": "40d4a24b7e446860729e66c953569681934c7d1b38cfbf55a22c58a44d0596aa",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "market.limit_up_price": {
+                  "value": 20.32,
+                  "missing_reason": null,
+                  "unit": "CNY_PER_SHARE",
+                  "provenance": {
+                    "provider": "FROZEN_THREE_SOURCE_ROWS",
+                    "dataset_version": "candidate_facts_v1",
+                    "known_at": "2026-12-03T23:48:51+08:00",
+                    "fetched_at": "2026-12-03T23:48:51+08:00",
+                    "content_sha256": "40d4a24b7e446860729e66c953569681934c7d1b38cfbf55a22c58a44d0596aa",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "market.price_tick": {
+                  "value": 0.01,
+                  "missing_reason": null,
+                  "unit": "CNY_PER_SHARE",
+                  "provenance": {
+                    "provider": "SYSTEM_POLICY",
+                    "dataset_version": "system_config_v1",
+                    "known_at": "2026-12-03T23:48:51+08:00",
+                    "fetched_at": "2026-12-03T23:48:51+08:00",
+                    "content_sha256": "6661228d635cf22f2c90abeff971318369b838e16e4b6c6c514843700eda0067",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "market.pricing_verified": {
+                  "value": null,
+                  "missing_reason": "POINT_IN_TIME_PRICING_CROSS_CHECK_INCOMPLETE",
+                  "unit": null,
+                  "provenance": {
+                    "provider": "FROZEN_SOURCE_AND_POINT_IN_TIME_SECURITY_MASTER",
+                    "dataset_version": "pricing_cross_check_v1",
+                    "known_at": "2026-12-03T23:48:51+08:00",
+                    "fetched_at": "2026-12-03T23:48:51+08:00",
+                    "content_sha256": "e21666de612dcef9822b8b248e618c1263528592cb7d21561d6758472dd64155",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "research.limit_lifecycle_input": {
+                  "value": {
+                    "bar_count": 240,
+                    "bars_content_sha256": "bd7b2402f3664afc61768828f96d1b4d824492f9f82f75d38142d09096c67efb",
+                    "decision_date": "20261203",
+                    "fetch_failed": false,
+                    "minute_artifact": {
+                      "artifact_schema_version": "single_stock_minute_archive_v1",
+                      "artifact_sha256": "2a2188c972c32d6ce3ca4a76dce059e616f6e4778f0a1e6f848be337ee08359a",
+                      "bar_count": 240,
+                      "bar_schema_version": "canonical_ohlcv_minute_v1",
+                      "bars_content_sha256": "bd7b2402f3664afc61768828f96d1b4d824492f9f82f75d38142d09096c67efb",
+                      "captured_at": "2026-12-03T23:48:51+08:00",
+                      "content_encoding": "gzip",
+                      "decision_date": "20261203",
+                      "full_session": true,
+                      "providers": [
+                        "EASTMONEY"
+                      ],
+                      "relative_path": "2026/20261203/603206.SH/2a2188c972c32d6ce3ca4a76dce059e616f6e4778f0a1e6f848be337ee08359a.json.gz",
+                      "schema_version": "single_stock_minute_archive_ref_v1",
+                      "ts_code": "603206.SH"
+                    },
+                    "providers": [
+                      "EASTMONEY"
+                    ],
+                    "ts_code": "603206.SH"
+                  },
+                  "missing_reason": null,
+                  "unit": null,
+                  "provenance": {
+                    "provider": "MARKET_MINUTE_ADAPTER",
+                    "dataset_version": "d_day_minute_close_proxy_v1",
+                    "known_at": "2026-12-03T23:48:51+08:00",
+                    "fetched_at": "2026-12-03T23:48:51+08:00",
+                    "content_sha256": "1c018f031414e1998b1a62df57dddb735b121466b55386a5fd334693c5a3e1bc",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "security.board": {
+                  "value": null,
+                  "missing_reason": "NO_POINT_IN_TIME_SECURITY_RECORD",
+                  "unit": null,
+                  "provenance": {
+                    "provider": "LOCAL_POINT_IN_TIME_SECURITY_MASTER",
+                    "dataset_version": "bootstrap-20260809",
+                    "known_at": "2026-08-09T00:00:00+08:00",
+                    "fetched_at": "2026-08-09T00:00:00+08:00",
+                    "content_sha256": "c1415b2461739d276355e34fd1cca9affc8c206fdd1983ce856cd367f6163c3f",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "security.is_delisting_period": {
+                  "value": null,
+                  "missing_reason": "NO_POINT_IN_TIME_SECURITY_RECORD",
+                  "unit": null,
+                  "provenance": {
+                    "provider": "LOCAL_POINT_IN_TIME_SECURITY_MASTER",
+                    "dataset_version": "bootstrap-20260809",
+                    "known_at": "2026-08-09T00:00:00+08:00",
+                    "fetched_at": "2026-08-09T00:00:00+08:00",
+                    "content_sha256": "c1415b2461739d276355e34fd1cca9affc8c206fdd1983ce856cd367f6163c3f",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "security.is_st": {
+                  "value": null,
+                  "missing_reason": "NO_POINT_IN_TIME_SECURITY_RECORD",
+                  "unit": null,
+                  "provenance": {
+                    "provider": "LOCAL_POINT_IN_TIME_SECURITY_MASTER",
+                    "dataset_version": "bootstrap-20260809",
+                    "known_at": "2026-08-09T00:00:00+08:00",
+                    "fetched_at": "2026-08-09T00:00:00+08:00",
+                    "content_sha256": "c1415b2461739d276355e34fd1cca9affc8c206fdd1983ce856cd367f6163c3f",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "security.is_suspended": {
+                  "value": null,
+                  "missing_reason": "NO_POINT_IN_TIME_SECURITY_RECORD",
+                  "unit": null,
+                  "provenance": {
+                    "provider": "LOCAL_POINT_IN_TIME_SECURITY_MASTER",
+                    "dataset_version": "bootstrap-20260809",
+                    "known_at": "2026-08-09T00:00:00+08:00",
+                    "fetched_at": "2026-08-09T00:00:00+08:00",
+                    "content_sha256": "c1415b2461739d276355e34fd1cca9affc8c206fdd1983ce856cd367f6163c3f",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "security.price_limit_pct": {
+                  "value": null,
+                  "missing_reason": "NO_POINT_IN_TIME_SECURITY_RECORD",
+                  "unit": "PERCENT",
+                  "provenance": {
+                    "provider": "LOCAL_POINT_IN_TIME_SECURITY_MASTER",
+                    "dataset_version": "bootstrap-20260809",
+                    "known_at": "2026-08-09T00:00:00+08:00",
+                    "fetched_at": "2026-08-09T00:00:00+08:00",
+                    "content_sha256": "c1415b2461739d276355e34fd1cca9affc8c206fdd1983ce856cd367f6163c3f",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "security.price_tick": {
+                  "value": null,
+                  "missing_reason": "NO_POINT_IN_TIME_SECURITY_RECORD",
+                  "unit": "CNY_PER_SHARE",
+                  "provenance": {
+                    "provider": "LOCAL_POINT_IN_TIME_SECURITY_MASTER",
+                    "dataset_version": "bootstrap-20260809",
+                    "known_at": "2026-08-09T00:00:00+08:00",
+                    "fetched_at": "2026-08-09T00:00:00+08:00",
+                    "content_sha256": "c1415b2461739d276355e34fd1cca9affc8c206fdd1983ce856cd367f6163c3f",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                },
+                "security.trading_rules_verified": {
+                  "value": null,
+                  "missing_reason": "NO_POINT_IN_TIME_SECURITY_RECORD",
+                  "unit": null,
+                  "provenance": {
+                    "provider": "LOCAL_POINT_IN_TIME_SECURITY_MASTER",
+                    "dataset_version": "bootstrap-20260809",
+                    "known_at": "2026-08-09T00:00:00+08:00",
+                    "fetched_at": "2026-08-09T00:00:00+08:00",
+                    "content_sha256": "c1415b2461739d276355e34fd1cca9affc8c206fdd1983ce856cd367f6163c3f",
+                    "revision_id": null,
+                    "event_at": null,
+                    "source_uri": null
+                  }
+                }
+              },
+              "hard_gate": {
+                "status": "UNKNOWN",
+                "reasons": [
+                  "REQUIRED_GATE_EVIDENCE_MISSING"
+                ],
+                "unknown_fields": [
+                  "security.is_suspended",
+                  "security.is_st",
+                  "security.is_delisting_period",
+                  "security.trading_rules_verified",
+                  "security.board",
+                  "security.price_limit_pct",
+                  "security.price_tick",
+                  "market.pricing_verified"
+                ]
+              }
+            },
+            "candidate_analysis": {
+              "availability": "AVAILABLE",
+              "payload": {
+                "candidate": {
+                  "action": {
+                    "missing_reason": null,
+                    "value": "SHADOW"
+                  },
+                  "action_reason": {
+                    "missing_reason": null,
+                    "value": "shadow_validation_all_intersection_candidates;policy_gate=NO_TRADE;conditional_return_lcb_not_positive;risk_adjusted_utility_not_positive;not_a_broker_order"
+                  },
+                  "rank": {
+                    "missing_reason": null,
+                    "value": 1
+                  }
+                },
+                "features": {
+                  "avg_amount_20d": {
+                    "missing_reason": "candidate.features.avg_amount_20d is missing",
+                    "value": null
+                  },
+                  "avg_volume_20d": {
+                    "missing_reason": null,
+                    "value": 145528.1
+                  },
+                  "cvar_loss_10pct": {
+                    "missing_reason": null,
+                    "value": 0.06092106317467274
+                  },
+                  "downside_volatility_20d": {
+                    "missing_reason": null,
+                    "value": 0.03150956848776555
+                  },
+                  "feature_asof_date": {
+                    "missing_reason": null,
+                    "value": "20261203"
+                  },
+                  "feature_coverage": {
+                    "missing_reason": null,
+                    "value": 1.0
+                  },
+                  "feature_schema_version": {
+                    "missing_reason": null,
+                    "value": "formal_features_v2"
+                  },
+                  "market_data_invalid_reasons": {
+                    "missing_reason": null,
+                    "value": []
+                  },
+                  "market_data_valid": {
+                    "missing_reason": null,
+                    "value": true
+                  },
+                  "max_drawdown_20d": {
+                    "missing_reason": null,
+                    "value": -0.14481409001956946
+                  },
+                  "rank_consensus": {
+                    "missing_reason": null,
+                    "value": 0.5185185185185186
+                  },
+                  "rank_disagreement": {
+                    "missing_reason": null,
+                    "value": 0.2771598064276994
+                  },
+                  "ret_1d": {
+                    "missing_reason": null,
+                    "value": 0.10005955926146504
+                  },
+                  "ret_20d": {
+                    "missing_reason": null,
+                    "value": 0.3918613413715146
+                  },
+                  "ret_5d": {
+                    "missing_reason": null,
+                    "value": 0.2305129913391073
+                  },
+                  "stage_transition": {
+                    "missing_reason": null,
+                    "value": "2→3"
+                  },
+                  "volatility_20d": {
+                    "missing_reason": null,
+                    "value": 0.05653705845041668
+                  }
+                },
+                "metrics": {
+                  "conditional_net_return_mean": {
+                    "missing_reason": null,
+                    "value": 0.006460732972521279
+                  },
+                  "conditional_net_return_q10": {
+                    "missing_reason": null,
+                    "value": -0.09775344382696066
+                  },
+                  "conditional_net_return_q50": {
+                    "missing_reason": null,
+                    "value": 0.006460732972521279
+                  },
+                  "conditional_net_return_q90": {
+                    "missing_reason": null,
+                    "value": 0.11067490977200323
+                  },
+                  "expected_delay_days": {
+                    "missing_reason": null,
+                    "value": 1.886738737662042
+                  },
+                  "expected_net_return": {
+                    "missing_reason": null,
+                    "value": 0.006460732972521279
+                  },
+                  "expected_shortfall_10pct": {
+                    "missing_reason": null,
+                    "value": 0.13625232426021044
+                  },
+                  "gate_decision": {
+                    "missing_reason": null,
+                    "value": "NO_TRADE"
+                  },
+                  "gate_reasons": {
+                    "missing_reason": null,
+                    "value": [
+                      "conditional_return_lcb_not_positive",
+                      "risk_adjusted_utility_not_positive"
+                    ]
+                  },
+                  "model_id": {
+                    "missing_reason": null,
+                    "value": "transparent_shadow_champion_v2"
+                  },
+                  "model_stage": {
+                    "missing_reason": null,
+                    "value": "CHAMPION_BASELINE"
+                  },
+                  "p_exit_delay": {
+                    "missing_reason": null,
+                    "value": 0.17519230408802214
+                  },
+                  "p_promotion": {
+                    "missing_reason": null,
+                    "value": 0.38516197608441993
+                  },
+                  "prediction_schema_version": {
+                    "missing_reason": null,
+                    "value": "ranking_prediction_v2"
+                  },
+                  "ranking_fallback": {
+                    "missing_reason": null,
+                    "value": false
+                  },
+                  "uncertainty": {
+                    "missing_reason": null,
+                    "value": 0.10020751678401232
+                  },
+                  "utility_score": {
+                    "missing_reason": null,
+                    "value": -0.02955568117619907
+                  }
+                }
+              },
+              "unavailable_reason": null
+            },
+            "order_spec": {
+              "availability": "AVAILABLE",
+              "payload": {
+                "decision_date": {
+                  "missing_reason": null,
+                  "value": "20261203"
+                },
+                "event_time": {
+                  "missing_reason": null,
+                  "value": "09:25"
+                },
+                "execution_mode": {
+                  "missing_reason": null,
+                  "value": "SHADOW_ONLY"
+                },
+                "limit_price": {
+                  "missing_reason": null,
+                  "value": 20.32
+                },
+                "limit_price_policy": {
+                  "missing_reason": null,
+                  "value": "FROZEN_D_LIMIT_UP_MARKETABLE_LIMIT"
+                },
+                "lot_size": {
+                  "missing_reason": null,
+                  "value": 100
+                },
+                "maximum_reserved_cash_cny": {
+                  "missing_reason": null,
+                  "value": 99598.86608
+                },
+                "order_type": {
+                  "missing_reason": null,
+                  "value": "LIMIT"
+                },
+                "phase": {
+                  "missing_reason": null,
+                  "value": "OPENING_CALL_AUCTION"
+                },
+                "price_limit_source": {
+                  "missing_reason": null,
+                  "value": "DECISION_FROZEN_LIMIT_PRICE"
+                },
+                "quantity_unit": {
+                  "missing_reason": null,
+                  "value": "SHARES"
+                },
+                "schema_version": {
+                  "missing_reason": null,
+                  "value": "shadow_order_spec_v1"
+                },
+                "side": {
+                  "missing_reason": null,
+                  "value": "BUY"
+                },
+                "slot_capital_cny": {
+                  "missing_reason": null,
+                  "value": 100000.0
+                },
+                "submitted_qty": {
+                  "missing_reason": null,
+                  "value": 4900
+                },
+                "trade_date": {
+                  "missing_reason": null,
+                  "value": "20261204"
+                }
+              },
+              "unavailable_reason": null
+            },
+            "limit_lifecycle": {
+              "availability": "AVAILABLE",
+              "payload": {
+                "break_count": 0,
+                "closed_at_limit": false,
+                "coverage_ratio": 1.0,
+                "decision_date": "20261203",
+                "evidence_level": "MINUTE_CLOSE_PROXY",
+                "expected_minutes": 240,
+                "first_seal_time": null,
+                "invalid_reasons": [],
+                "last_seal_time": null,
+                "limit_price": 20.32,
+                "observed_minutes": 240,
+                "one_price_limit_proxy": false,
+                "price_tick": 0.01,
+                "reseal_count": 0,
+                "schema_version": "limit_lifecycle_v1",
+                "sealed_minutes": 0,
+                "tail_sealed_minutes": 0,
+                "touched_limit": false,
+                "valid": true
+              },
+              "unavailable_reason": null
+            },
+            "snapshot_sha256": "936090e146080a789014521d207d61e3006c9f1d111fb9b16615b1e9aa7425a8"
+          },
+          "t_day_validation": {
+            "status": "PENDING",
+            "t_return": null,
+            "is_limit_up": null,
+            "is_promoted": null
+          },
+          "status": "PENDING_BUY",
+          "is_final": false,
+          "buy_price": null,
+          "exit_price": null,
+          "net_return": null,
+          "result": "PENDING",
+          "return_date": "2026-12-07"
+        }
+      ]
     }
   ],
   "benchmark_daily": [
@@ -32396,6 +34189,246 @@
           ]
         }
       }
+    },
+    {
+      "schema_version": "batch_benchmarks_v1",
+      "decision_date": "2026-12-03",
+      "return_unit": "decimal",
+      "return_basis": "net_return_on_allocated",
+      "cohort_count": 1,
+      "cohort_final_count": 0,
+      "is_final": false,
+      "model_order": [
+        "603206.SH"
+      ],
+      "borda_order": [
+        "603206.SH"
+      ],
+      "policies": {
+        "cash": {
+          "policy_id": "cash",
+          "label": "现金",
+          "return_basis": "net_return_on_allocated",
+          "denominator_slots": 1,
+          "selected_count": 0,
+          "cash_slot_count": 1,
+          "final_count": 0,
+          "pending_count": 0,
+          "is_final": true,
+          "portfolio_return": 0.0,
+          "constituents": []
+        },
+        "all_candidates_equal_weight": {
+          "policy_id": "all_candidates_equal_weight",
+          "label": "全部候选等权",
+          "return_basis": "net_return_on_allocated",
+          "denominator_slots": 1,
+          "selected_count": 1,
+          "cash_slot_count": 0,
+          "final_count": 0,
+          "pending_count": 1,
+          "is_final": false,
+          "portfolio_return": null,
+          "constituents": [
+            {
+              "ts_code": "603206.SH",
+              "name": "嘉环科技",
+              "model_rank": 1,
+              "borda_rank": 1,
+              "borda_score": 0.5666666666666667,
+              "is_final": false,
+              "net_return_on_allocated": null
+            }
+          ]
+        },
+        "fixed_model_rank_1": {
+          "policy_id": "fixed_model_rank_1",
+          "label": "固定TOP1",
+          "return_basis": "net_return_on_allocated",
+          "denominator_slots": 1,
+          "selected_count": 1,
+          "cash_slot_count": 0,
+          "final_count": 0,
+          "pending_count": 1,
+          "is_final": false,
+          "portfolio_return": null,
+          "constituents": [
+            {
+              "ts_code": "603206.SH",
+              "name": "嘉环科技",
+              "model_rank": 1,
+              "borda_rank": 1,
+              "borda_score": 0.5666666666666667,
+              "is_final": false,
+              "net_return_on_allocated": null
+            }
+          ]
+        },
+        "fixed_model_rank_2": {
+          "policy_id": "fixed_model_rank_2",
+          "label": "固定TOP2",
+          "return_basis": "net_return_on_allocated",
+          "denominator_slots": 1,
+          "selected_count": 0,
+          "cash_slot_count": 1,
+          "final_count": 0,
+          "pending_count": 0,
+          "is_final": true,
+          "portfolio_return": 0.0,
+          "constituents": []
+        },
+        "fixed_model_rank_3": {
+          "policy_id": "fixed_model_rank_3",
+          "label": "固定TOP3",
+          "return_basis": "net_return_on_allocated",
+          "denominator_slots": 1,
+          "selected_count": 0,
+          "cash_slot_count": 1,
+          "final_count": 0,
+          "pending_count": 0,
+          "is_final": true,
+          "portfolio_return": 0.0,
+          "constituents": []
+        },
+        "model_top1_equal_weight": {
+          "policy_id": "model_top1_equal_weight",
+          "label": "模型序TOP1等权",
+          "return_basis": "net_return_on_allocated",
+          "denominator_slots": 1,
+          "selected_count": 1,
+          "cash_slot_count": 0,
+          "final_count": 0,
+          "pending_count": 1,
+          "is_final": false,
+          "portfolio_return": null,
+          "constituents": [
+            {
+              "ts_code": "603206.SH",
+              "name": "嘉环科技",
+              "model_rank": 1,
+              "borda_rank": 1,
+              "borda_score": 0.5666666666666667,
+              "is_final": false,
+              "net_return_on_allocated": null
+            }
+          ]
+        },
+        "borda_top1_equal_weight": {
+          "policy_id": "borda_top1_equal_weight",
+          "label": "Borda序TOP1等权",
+          "return_basis": "net_return_on_allocated",
+          "denominator_slots": 1,
+          "selected_count": 1,
+          "cash_slot_count": 0,
+          "final_count": 0,
+          "pending_count": 1,
+          "is_final": false,
+          "portfolio_return": null,
+          "constituents": [
+            {
+              "ts_code": "603206.SH",
+              "name": "嘉环科技",
+              "model_rank": 1,
+              "borda_rank": 1,
+              "borda_score": 0.5666666666666667,
+              "is_final": false,
+              "net_return_on_allocated": null
+            }
+          ]
+        },
+        "model_top2_equal_weight": {
+          "policy_id": "model_top2_equal_weight",
+          "label": "模型序TOP2等权",
+          "return_basis": "net_return_on_allocated",
+          "denominator_slots": 2,
+          "selected_count": 1,
+          "cash_slot_count": 1,
+          "final_count": 0,
+          "pending_count": 1,
+          "is_final": false,
+          "portfolio_return": null,
+          "constituents": [
+            {
+              "ts_code": "603206.SH",
+              "name": "嘉环科技",
+              "model_rank": 1,
+              "borda_rank": 1,
+              "borda_score": 0.5666666666666667,
+              "is_final": false,
+              "net_return_on_allocated": null
+            }
+          ]
+        },
+        "borda_top2_equal_weight": {
+          "policy_id": "borda_top2_equal_weight",
+          "label": "Borda序TOP2等权",
+          "return_basis": "net_return_on_allocated",
+          "denominator_slots": 2,
+          "selected_count": 1,
+          "cash_slot_count": 1,
+          "final_count": 0,
+          "pending_count": 1,
+          "is_final": false,
+          "portfolio_return": null,
+          "constituents": [
+            {
+              "ts_code": "603206.SH",
+              "name": "嘉环科技",
+              "model_rank": 1,
+              "borda_rank": 1,
+              "borda_score": 0.5666666666666667,
+              "is_final": false,
+              "net_return_on_allocated": null
+            }
+          ]
+        },
+        "model_top3_equal_weight": {
+          "policy_id": "model_top3_equal_weight",
+          "label": "模型序TOP3等权",
+          "return_basis": "net_return_on_allocated",
+          "denominator_slots": 3,
+          "selected_count": 1,
+          "cash_slot_count": 2,
+          "final_count": 0,
+          "pending_count": 1,
+          "is_final": false,
+          "portfolio_return": null,
+          "constituents": [
+            {
+              "ts_code": "603206.SH",
+              "name": "嘉环科技",
+              "model_rank": 1,
+              "borda_rank": 1,
+              "borda_score": 0.5666666666666667,
+              "is_final": false,
+              "net_return_on_allocated": null
+            }
+          ]
+        },
+        "borda_top3_equal_weight": {
+          "policy_id": "borda_top3_equal_weight",
+          "label": "Borda序TOP3等权",
+          "return_basis": "net_return_on_allocated",
+          "denominator_slots": 3,
+          "selected_count": 1,
+          "cash_slot_count": 2,
+          "final_count": 0,
+          "pending_count": 1,
+          "is_final": false,
+          "portfolio_return": null,
+          "constituents": [
+            {
+              "ts_code": "603206.SH",
+              "name": "嘉环科技",
+              "model_rank": 1,
+              "borda_rank": 1,
+              "borda_score": 0.5666666666666667,
+              "is_final": false,
+              "net_return_on_allocated": null
+            }
+          ]
+        }
+      }
     }
   ],
   "automation_runs": {
@@ -32419,9 +34452,9 @@
     },
     "output": {
       "scheduled_local_time": "21:30",
-      "last_attempted_at": "2026-08-26T22:01:17+08:00",
+      "last_attempted_at": "2026-12-03T23:49:15+08:00",
       "status": "COMPLETED",
-      "last_completed_at": "2026-08-26T22:01:17+08:00"
+      "last_completed_at": "2026-12-03T23:49:15+08:00"
     }
   }
 }
